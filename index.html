@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Department of Information Technology — Davao Vision Colleges, Inc. (DVCI)</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      background-color: #f2f6fa;
+      color: #222;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(to right, #003399, #002b7f);
+      color: white;
+      text-align: center;
+      padding: 30px 20px; 
+      position: relative;
+    }
+    header img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+      background: white;
+      padding: 5px;
+      margin: 10px;
+    }
+    header h1 {
+      font-size: 2em;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+    header h3 {
+      font-weight: 400;
+      font-size: 1.2em;
+    }
+
+    /* NAVIGATION */
+    nav {
+      background-color: #002b7f;
+      text-align: center;
+      padding: 12px 0;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 18px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: #ffd700;
+    }
+
+    /* GENERAL SECTION */
+    section {
+      padding: 30px;
+      max-width: 1000px;
+      margin: 25px auto;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #002b7f;
+      border-left: 6px solid #ffd700;
+      padding-left: 10px;
+      margin-bottom: 15px;
+    }
+
+    /* FACULTY */
+    .faculty {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .faculty-member {
+      border-radius: 10px;
+      background-color: #f9f9f9;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      padding: 10px;
+      width: 220px;
+      text-align: center;
+    }
+
+    /* GALLERY (Collage style) */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      justify-items: center;
+      align-items: center;
+    }
+    .gallery img {
+      width: 100%;
+      max-width: 180px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      background-color: #f9f9f9;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      background-color: #002b7f;
+      color: white;
+      padding: 15px;
+      font-size: 0.9em;
+    }
+
+    /* GROUP MEMBERS BUTTON */
+.members-btn {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  background-color: #ffd700;
+  color: #002b7f;
+  border: none;
+  font-weight: bold;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.members-btn:hover {
+  background-color: #ffcc00;
+}
+
+/* MODAL BACKGROUND */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; /* prevent modal overflow from pushing layout */
+}
+
+/* MODAL CONTENT BOX */
+.modal-content {
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 15px;
+  max-width: 900px;
+  width: 90%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  text-align: center;
+  position: relative;
+  animation: fadeIn 0.4s ease;
+  max-height: 90vh; /* limit height to viewport */
+  overflow-y: auto; /* scroll inside modal only */
+}
+
+/* CLOSE BUTTON */
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 30px;
+  cursor: pointer;
+  color: #002b7f;
+}
+.close:hover { color: #ff0000; }
+
+/* GRID OF MEMBERS */
+.members-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+/* MEMBER CARD */
+.member-card {
+  background: #f9f9f9;
+  border-radius: 12px;
+  padding: 15px;
+  width: 200px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+.member-card:hover {
+  transform: translateY(-5px);
+}
+.member-card img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+.member-card h3 {
+  color: #002b7f;
+  margin: 5px 0;
+}
+.member-card p {
+  font-size: 0.9em;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+/* Buttons for Portfolio & Blog links */
+.portfolio-btn, .blog-btn {
+  display: inline-block;       
+  text-decoration: none;      
+  background-color: #002b7f;
+  color: white;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin: 4px 0;
+  width: 100%;
+  font-size: 0.9em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+.portfolio-btn:hover, .blog-btn:hover {
+  background-color: #003bb3;
+  transform: scale(1.03);
+}
+
+/* FADE-IN ANIMATION */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* PREVENT BODY SCROLL WHEN MODAL IS OPEN */
+body.modal-open {
+  overflow: hidden;
+}
+
+
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="Images\546777240_1936822203911100_6268916934886389000_n.jpg" alt="BSIT Logo">
+  <h1>Department of Information Technology</h1>
+  <h3>Davao Vision Colleges, Inc. (DVCI)</h3>
+  <button class="members-btn" onclick="document.getElementById('membersModal').style.display='flex'">
+  Group Members
+</button>
+
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#about">About</a>
+  <a href="#faculty">Faculty</a>
+  <a href="#curriculum">Curriculum</a>
+  <a href="#achievements">Events</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+
+
+
+
+
+<section id="about">
+  <h2>About the Department</h2>
+  <p>The Bachelor of Science in Information Technology (BSIT) Department of Davao Vision Colleges, Inc. is committed to producing competent, innovative, and ethical IT professionals. Our program focuses on developing technical skills, problem-solving abilities, and creativity to prepare students for careers in software development, networking, cybersecurity, and digital innovation.</p>
+</section>
+
+
+<section id="mission-vision">
+  <h2>Mission and Vision</h2>
+  <h3>Vision:</h3>
+  <p>To be a center of excellence in Information Technology education, producing globally competitive professionals who drive digital transformation and innovation.</p>
+  <h3>Mission:</h3>
+  <p>To equip students with comprehensive IT knowledge, practical experience, and strong ethical values through quality instruction, research, and community engagement.</p>
+</section>
+
+<section id="objectives">
+  <h2>Program Outcomes / Objectives</h2>
+  <ul>
+    <li>Develop skills in programming, systems analysis, and software development.</li>
+    <li>Apply IT solutions to business and real-world problems.</li>
+    <li>Demonstrate professionalism, teamwork, and leadership in the workplace.</li>
+    <li>Stay updated with emerging technologies and trends.</li>
+  </ul>
+</section>
+
+<section id="faculty">
+  <h2>Faculty Members</h2>
+  <div class="faculty">
+    <div class="faculty-member"><strong>Mrs. Jeraline Astillo</strong><br>Program Head</div>
+    <div class="faculty-member"><strong>Ms. Aida Cahayag</strong><br>IT Instructor</div>
+    <div class="faculty-member"><strong>Ms. Leshem Dizon</strong><br>IT Instructor</div>
+    <div class="faculty-member"><strong>Mr. Ken Ary Regidor</strong><br>IT Instructor</div>
+  </div>
+</section>
+
+<section id="curriculum">
+  <h2>Curriculum Overview</h2>
+  <p><em>Subjects by Year Level</em></p>
+  <ul>
+    <li><strong>1st Year - 1st Semester:</strong> Understanding, Mathematics in the Modern World, Advanced Grammar and Composition, Introduction to the Bible and Christian, Introduction to Computing, Computer Programming 1, Movement Enhancement, Civic Welfare Training Service</li>
+    <li><strong>1st Year - 2nd Semester:</strong> The Contemporary World, Purposive Communication, Environmental Science, Life and Teaching of Jesus, Computer Programming 2, Intro to Human Computer Interaction, Fitness Exercises, NSTP</li>
+    <li><strong>2nd Year - 1st Semester:</strong> Probability and Statistics, Discrete Math, IT Elective 1, Data Structure and Algorithm, Game Development, Operating System, Networking 1, Physical Activities</li>
+    <li><strong>2nd Year - 2nd Semester:</strong> Reading in the Philippine History, Information Management 1, Fundamentals of Database Systems, Integrative Programming, Quantitative Methods, Web Development, Art Appreciation, STS, PE</li>
+    <li><strong>3rd Year - 1st Semester:</strong> Networking 2, System Integration, IT Elective 2, Korean Language, IT Elective 3, Info Assurance and Security, Social & Professional Issues, Advanced Accounting</li>
+    <li><strong>3rd Year - 2nd Semester:</strong> Info Assurance and Security 2, Application Development, IT Elective 4, Capstone Project 1, System Administration, Life & Works of Rizal, Ethics, Social Philosophy</li>
+    <li><strong>4th Year - 1st Semester:</strong> Capstone Project 2, Technopreneurship, HRIS, Business Enterprise</li>
+    <li><strong>4th Year - 2nd Semester:</strong> IT Practicum</li>
+  </ul>
+ 
+</section>
+
+<section id="achievements">
+  <h2>Achievements and Activities</h2>
+  <h3>Intramural Fest 2025 Highlights</h3>
+  <div class="gallery">
+    <img src="Images\552572704_25362251610046457_8560126855360529040_n.jpg">
+    <img src="Images\553133206_1877550626157779_2708029423554169416_n.jpg">
+    <img src="Images\553761936_1500250911093990_5343688966381610615_n.jpg">
+    <img src="Images\564908322_1705070133521575_7423312992096271986_n.jpg">
+    <img src="Images\566405305_1489234192190187_5401583362374977126_n.jpg">
+    <img src="Images\566409687_1797965457575574_3939772061391144186_n.jpg">
+    <img src="Images\566485113_841486731719232_4079764212997419514_n.jpg">
+    <img src="Images\566542466_3872815509529998_4233730175973724055_n.jpg">
+    <img src="Images\566492987_1399043251580629_4669917719373894052_n.jpg">
+    <img src="Images\566526368_1310460197047902_3070333494867487161_n.jpg">
+    <img src="Images\566533287_1200248628637340_6472167061960170813_n.jpg">
+    <img src="Images\566551953_1116512003616864_8197183261118253140_n.jpg">
+    <img src="Images\566581833_1541679593522293_5122033739218007676_n.jpg">
+    <img src="Images\567740422_1357343792508551_4844655037752254441_n.jpg">
+    <img src="Images\568642543_2261195171019257_1165394908714540457_n.jpg">
+    <img src="Images\568776391_832936175802502_6524410563127898168_n.jpg">
+    <img src="Images\569299953_1345106770613794_7236445880693162657_n.jpg">
+    <img src="Images\566351521_1388045129694413_5694186301749332638_n.jpg">
+  </div>
+</section>
+
+<section id="achievements">
+  <h2>Achievements and Activities</h2>
+  <h3>PSITS</h3>
+  <div class="gallery">
+    <img src="Images\received_637558192648114.jpeg">
+    <img src="Images\received_772139049139966.jpeg">
+    <img src="Images\received_1135861122029742.jpeg">
+    <img src="Images\received_1355591386246472.jpeg">
+    <img src="Images\received_1391718172574596.jpeg">
+    <img src="Images\received_1488674959019607.jpeg">
+    <img src="Images\received_1599539437681871.jpeg">
+    <img src="Images\received_1623347838638815.jpeg">
+
+  </div>
+</section>
+
+
+<section id="contact">
+  <h2>Contact Information</h2>
+  <p><strong>Department of Information Technology – Davao Vision Colleges, Inc.</strong><br>
+  Stone Rock Village, Catalunan Grande, Davao City<br>
+  Email: <a href="mailto:bsit.dvci@gmail.com">bsit.dvci@gmail.com</a><br>
+  Contact: 09347932345<br>
+  Office Hours: Monday to Friday, 8:00 AM – 5:00 PM</p>
+</section>
+
+<footer>
+  © 2025 Department of Information Technology, Davao Vision Colleges, Inc.
+</footer>
+
+<div id="membersModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="document.getElementById('membersModal').style.display='none'">&times;</span>
+    <h2>Our Group Members</h2>
+    <div class="members-grid">
+
+      <div class="member-card">
+        <img src="Images\BetacuraPfp.jpg" alt="Member 1">
+        <h3>Betacura, Lester</h3>
+        <a href="Betacura.html" target="_blank"
+        class="portfolio-btn">Portfolio</a> 
+        <a href="Frozen.html" target="_blank" class="blog-btn">Blog</a>
+      </div>
+
+      <div class="member-card">
+        <img src="Images\DotolloPfp.jpg" alt="Member 2">
+        <h3>Dotollo, Efren Jay</h3>
+       <a href="Dotollo.html" target="_blank"
+        class="portfolio-btn">Portfolio</a> 
+        <a href="SoloLeveling.html" target="_blank" class="blog-btn">Blog</a>
+      </div>
+
+      <div class="member-card">
+        <img src="Images\EdullantesPfp.jpg" alt="Member 3">
+        <h3>Edullantes, Shierlock</h3>
+        <a href="Edullantes.html" target="_blank"
+        class="portfolio-btn">Portfolio</a> 
+        <a href="Conjuring.html" target="_blank" class="blog-btn">Blog</a>
+      </div>
+
+      <div class="member-card">
+        <img src="Images\FloresPfp.jpg" alt="Member 4">
+        <h3>Flores, Jelian</h3>
+        <a href="Flores.html" target="_blank"
+        class="portfolio-btn">Portfolio</a> 
+        <a href="HarryPotter.html" target="_blank" class="blog-btn">Blog</a>
+      </div>
+
+      <div class="member-card">
+        <img src="Images\MaiquezPfp.jpg" alt="Member 5">
+        <h3>Maiquez, Vincent</h3>
+        <a href="Maiquez.html" target="_blank"
+        class="portfolio-btn">Portfolio</a> 
+        <a href="TrainToBusan.html" target="_blank" class="blog-btn">Blog</a>
+      </div>
+
+      <div class="member-card">
+        <img src="Images\OrilloPfp.jpg" alt="Member 6">
+        <h3>Orillo, Aisha</h3>
+        <a href="Orillo.html" target="_blank"
+        class="portfolio-btn">Portfolio</a> 
+        <a href="Avatar.html" target="_blank" class="blog-btn">Blog</a>
+      </div>
+
+      <div class="member-card">
+        <img src="Images\PanesPfp.jpg" alt="Member 7">
+        <h3>Panes, Jastin</h3>
+        <a href="PANES.html" target="_blank"
+        class="portfolio-btn">Portfolio</a> 
+        <a href="Fast and Furious.html" target="_blank" class="blog-btn">Blog</a>
+      </div>
+      
+      <div class="member-card">
+        <img src="Images\PetagraPfp.jpg" alt="Member 8">
+        <h3>Petagra, Paula Mae</h3>
+        <a href="Petagra.html" target="_blank"
+        class="portfolio-btn">Portfolio</a> 
+        <a href="DemonSlayer.html" target="_blank" class="blog-btn">Blog</a>
+      </div>
+
+      <div class="member-card">
+        <img src="Images\TemblorPfp.jpg" alt="Member 9">
+        <h3>Temblor, Kenneth Gabriel</h3>
+        <a href="Temblor.html" target="_blank"
+        class="portfolio-btn">Portfolio</a> 
+        <a href="My Top Movies Blog.html" target="_blank" class="blog-btn">Blog</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  window.onclick = function(event) {
+    const modal = document.getElementById('membersModal');
+    if (event.target == modal) {
+      modal.style.display = "none";
+    }
+  }
+</script>
+ 
+</body>
+</html>
